@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio · You on Shuffle Studio</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  main { max-width: 960px; }
+  .card { background: color-mix(in srgb, var(--fg) 5%, var(--bg)); border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); border-radius: 16px; padding: 20px; margin: 16px 0; }
+  .step { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
+  .card h2 { margin: 0 0 8px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  button, .btn { font: inherit; font-weight: 600; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer; background: var(--fg); color: var(--bg); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  button.secondary { background: transparent; color: var(--fg); border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); }
+  button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .tiktok { background: #000; color: #fff; }
+  .ok { color: #2f9e44; font-weight: 600; }
+  .warn { color: var(--accent); font-weight: 600; }
+  .profile { display: flex; gap: 16px; align-items: center; }
+  .profile img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: #0002; }
+  .profile h3 { margin: 0; font-size: 20px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 16px; }
+  .tile { border-radius: 12px; padding: 12px 14px; background: var(--bg); border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); }
+  .tile b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
+  .tile span { color: var(--muted); font-size: 14px; }
+  .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; margin-top: 16px; }
+  .video { border-radius: 12px; overflow: hidden; background: var(--bg); border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); display: flex; flex-direction: column; }
+  .video img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: #0003; }
+  .video .meta { padding: 10px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .video .t { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .video .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+  label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  input[type=text], textarea, select { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); background: var(--bg); color: var(--fg); }
+  textarea { min-height: 90px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+  .scopes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .scopes code { font-size: 13px; padding: 3px 8px; border-radius: 999px; background: var(--bg); border: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); }
+  pre { white-space: pre-wrap; word-break: break-word; font-size: 13px; background: var(--bg); padding: 12px; border-radius: 10px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon.png" alt="You on Shuffle logo"><div><h1>You on Shuffle Studio</h1><p class="muted" style="margin:4px 0 0">Private studio for the owner's own TikTok accounts</p></div></header>
+
+<section class="card">
+  <p class="step">Step 1 · Login Kit</p>
+  <h2>Connect a TikTok account</h2>
+  <p>Choose which of your channels to connect, then sign in with TikTok and approve the requested permissions.</p>
+  <div class="row" id="acctPick" role="group" aria-label="Channel">
+    <button class="secondary" data-acct="youonshuffle" aria-pressed="true">You on Shuffle</button>
+    <button class="secondary" data-acct="nosoftmoney" aria-pressed="false">No Soft Money</button>
+  </div>
+  <div class="scopes" aria-label="Requested permissions">
+    <code>user.info.basic</code><code>user.info.profile</code><code>user.info.stats</code><code>video.list</code><code>video.upload</code><code>video.publish</code>
+  </div>
+  <p style="margin-top:16px"><button class="tiktok" id="connectBtn">Continue with TikTok</button></p>
+  <p id="authResult" hidden></p>
+</section>
+
+<section class="card">
+  <p class="step">Step 2 · user.info.basic · user.info.profile · user.info.stats</p>
+  <h2>Account overview</h2>
+  <div class="row" id="viewPick" role="group" aria-label="Show channel">
+    <button class="secondary" data-view="youonshuffle" aria-pressed="true">You on Shuffle</button>
+    <button class="secondary" data-view="nosoftmoney" aria-pressed="false">No Soft Money</button>
+  </div>
+  <div id="profile" style="margin-top:16px"></div>
+  <div class="tiles" id="tiles"></div>
+  <p class="muted" id="synced"></p>
+</section>
+
+<section class="card">
+  <p class="step">Step 3 · video.list</p>
+  <h2>Your videos</h2>
+  <div class="row">
+    <label for="sort" style="margin:0">Sort by</label>
+    <select id="sort" style="width:auto">
+      <option value="create_time">Newest</option>
+      <option value="view_count">Most views</option>
+      <option value="like_count">Most likes</option>
+      <option value="share_count">Most shares</option>
+    </select>
+  </div>
+  <div class="videos" id="videos"></div>
+</section>
+
+<section class="card">
+  <p class="step">Step 4 · Content Posting API · video.upload · video.publish</p>
+  <h2>Publish a video</h2>
+  <p>Select a finished video, write the caption and approve it. Only approved videos are sent to TikTok, to the channel selected above. While the app is unaudited, posts are published as <b>Only me</b>.</p>
+  <label for="file">Video file (mp4 or mov)</label>
+  <input type="file" id="file" accept="video/mp4,video/quicktime">
+  <video id="preview" controls playsinline style="width:100%;max-width:320px;border-radius:12px;margin-top:10px" hidden></video>
+  <label for="caption">Caption</label>
+  <textarea id="caption" maxlength="2200" placeholder="What if… #whatif #animation"></textarea>
+  <label for="privacy">Who can view</label>
+  <select id="privacy">
+    <option value="SELF_ONLY">Only me (required while the app is unaudited)</option>
+  </select>
+  <label class="check"><input type="checkbox" id="approve"> I have reviewed this video and approve publishing it to my TikTok account.</label>
+  <p style="margin-top:16px"><button id="publishBtn" disabled>Approve and publish</button></p>
+  <div id="publishResult" hidden></div>
+</section>
+
+<nav><a href="index.html">Home</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></nav>
+</main>
+
+<script>
+const CLIENT_KEY = "sbawycl77lbj5b0ndq";
+const REDIRECT_URI = "https://jxstxn16.github.io/youonshuffle-studio/app.html";
+const SCOPES = "user.info.basic,user.info.profile,user.info.stats,video.list,video.upload,video.publish";
+const NAMES = { youonshuffle: "You on Shuffle", nosoftmoney: "No Soft Money" };
+const store = {
+  get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch {} }
+};
+const fmt = n => (n ?? 0).toLocaleString("en-US");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let acct = store.get("acct") || "youonshuffle";
+let view = acct;
+const cache = {};
+
+function press(groupId, attr, value) {
+  document.querySelectorAll(`#${groupId} button`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset[attr] === value)));
+}
+
+// Step 1: Login Kit
+document.querySelectorAll("#acctPick button").forEach(b => b.onclick = () => { acct = b.dataset.acct; store.set("acct", acct); press("acctPick", "acct", acct); });
+document.getElementById("connectBtn").onclick = () => {
+  const state = acct + "." + crypto.getRandomValues(new Uint32Array(2)).join("");
+  store.set("oauth_state", state);
+  const url = "https://www.tiktok.com/v2/auth/authorize/?" + new URLSearchParams({
+    client_key: CLIENT_KEY, scope: SCOPES, response_type: "code", redirect_uri: REDIRECT_URI, state
+  });
+  location.href = url;
+};
+(function handleCallback() {
+  const p = new URLSearchParams(location.search);
+  if (!p.has("code") && !p.has("error")) return;
+  const out = document.getElementById("authResult");
+  out.hidden = false;
+  const state = p.get("state") || "";
+  const who = NAMES[state.split(".")[0]] || "your account";
+  if (p.get("error")) {
+    out.innerHTML = `<span class="warn">TikTok sign-in was cancelled or failed:</span> ${esc(p.get("error_description") || p.get("error"))}`;
+  } else if (state !== store.get("oauth_state")) {
+    out.innerHTML = `<span class="warn">Sign-in could not be verified (state mismatch). Please try again.</span>`;
+  } else {
+    const granted = (p.get("scopes") || "").split(",").filter(Boolean);
+    out.innerHTML = `<span class="ok">✓ ${esc(who)} connected.</span> TikTok granted: ${granted.map(s => `<code>${esc(s)}</code>`).join(" ") || "see permissions above"}.`;
+    if (state.split(".")[0] in NAMES) { view = acct = state.split(".")[0]; store.set("acct", acct); }
+  }
+  history.replaceState(null, "", location.pathname);
+})();
+
+// Step 2 + 3: data
+async function load(name) {
+  if (!cache[name]) {
+    const r = await fetch(`data/${name}.json`, { cache: "no-store" });
+    if (!r.ok) throw new Error("No data yet");
+    cache[name] = await r.json();
+  }
+  return cache[name];
+}
+async function render() {
+  press("viewPick", "view", view);
+  const prof = document.getElementById("profile"), tiles = document.getElementById("tiles"), vids = document.getElementById("videos");
+  try {
+    const d = await load(view), u = d.user;
+    prof.innerHTML = `<div class="profile"><img src="${esc(u.avatar_url)}" alt="" onerror="this.src='icon.png'"><div>
+      <h3>${esc(u.display_name)} ${u.is_verified ? "✔︎" : ""}</h3>
+      <div class="muted">@${esc(u.username)} · <a href="${esc(u.profile_deep_link)}" target="_blank" rel="noopener">Open on TikTok</a></div>
+      <div style="white-space:pre-line;margin-top:6px">${esc(u.bio_description)}</div></div></div>`;
+    tiles.innerHTML = [["follower_count", "Followers"], ["following_count", "Following"], ["likes_count", "Likes"], ["video_count", "Videos"]]
+      .map(([k, l]) => `<div class="tile"><b>${fmt(u[k])}</b><span>${l}</span></div>`).join("");
+    document.getElementById("synced").textContent = "Last synced: " + new Date(d.exported_at * 1000).toLocaleString("en-GB");
+    const key = document.getElementById("sort").value;
+    const list = [...d.videos].sort((a, b) => (b[key] ?? 0) - (a[key] ?? 0));
+    vids.innerHTML = list.map(v => `<a class="video" href="${esc(v.share_url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+      <img src="${esc(v.cover_image_url)}" alt="" loading="lazy" onerror="this.src='icon.png'">
+      <div class="meta"><div class="t">${esc(v.title)}</div>
+      <div class="n">▶ ${fmt(v.view_count)} · ♥ ${fmt(v.like_count)} · 💬 ${fmt(v.comment_count)} · ↗ ${fmt(v.share_count)}</div>
+      <div class="n">${new Date(v.create_time * 1000).toLocaleDateString("en-GB")} · ${v.duration}s</div></div></a>`).join("");
+  } catch (e) {
+    prof.innerHTML = `<p class="muted">Connect ${esc(NAMES[view])} in step 1 to see its data.</p>`;
+    tiles.innerHTML = vids.innerHTML = "";
+  }
+}
+document.querySelectorAll("#viewPick button").forEach(b => b.onclick = () => { view = b.dataset.view; render(); });
+document.getElementById("sort").onchange = render;
+press("acctPick", "acct", acct);
+render();
+
+// Step 4: publish request
+const file = document.getElementById("file"), approve = document.getElementById("approve"), pub = document.getElementById("publishBtn");
+const check = () => pub.disabled = !(file.files.length && approve.checked && document.getElementById("caption").value.trim());
+[file, approve, document.getElementById("caption")].forEach(el => el.addEventListener("input", check));
+file.addEventListener("change", () => {
+  const pv = document.getElementById("preview");
+  if (file.files[0]) { pv.src = URL.createObjectURL(file.files[0]); pv.hidden = false; } else pv.hidden = true;
+  check();
+});
+pub.onclick = () => {
+  const req = {
+    channel: acct,
+    file: file.files[0].name,
+    caption: document.getElementById("caption").value.trim(),
+    privacy_level: document.getElementById("privacy").value,
+    approved_at: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(req, null, 2)], { type: "application/json" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `publish-${acct}-${Date.now()}.json` });
+  a.click();
+  const out = document.getElementById("publishResult");
+  out.hidden = false;
+  out.innerHTML = `<p class="ok">✓ Approved for ${esc(NAMES[acct])}.</p><p>The Studio publisher on the owner's computer uploads the file with the Content Posting API (video.upload, video.publish) and publishes it as <b>${esc(req.privacy_level)}</b>.</p><pre>${esc(JSON.stringify(req, null, 2))}</pre>`;
+};
+</script>
+</body>
+</html>
