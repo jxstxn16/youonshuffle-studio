@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studio · You on Shuffle Studio</title>
-<link rel="icon" href="icon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <style>
-  main { max-width: 960px; }
   .card { background: color-mix(in srgb, var(--fg) 5%, var(--bg)); border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); border-radius: 16px; padding: 20px; margin: 16px 0; }
   .step { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
   .card h2 { margin: 0 0 8px; }
@@ -26,7 +27,7 @@
   .tile { border-radius: 12px; padding: 12px 14px; background: var(--bg); border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); }
   .tile b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
   .tile span { color: var(--muted); font-size: 14px; }
-  .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; margin-top: 16px; }
+  .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 16px; }
   .video { border-radius: 12px; overflow: hidden; background: var(--bg); border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); display: flex; flex-direction: column; }
   .video img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: #0003; }
   .video .meta { padding: 10px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
@@ -43,16 +44,28 @@
 </style>
 </head>
 <body>
+<header class="site">
+  <a class="brand" href="index.html"><img src="icon.png" alt="" width="40" height="40"><span>You on Shuffle Studio</span></a>
+  <nav class="top" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="channels.html">Channels</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="contact.html">Contact</a>
+    <a class="cta" href="app.html" aria-current="page">Open Studio</a>
+  </nav>
+</header>
 <main>
-<header><img src="icon.png" alt="You on Shuffle logo"><div><h1>You on Shuffle Studio</h1><p class="muted" style="margin:4px 0 0">Private studio for the owner's own TikTok accounts</p></div></header>
+<h1>Studio</h1>
+<p class="lead">Connect one of our own channels, check its numbers and publish an approved video. New here? Read <a href="how-it-works.html">how it works</a>.</p>
 
 <section class="card">
   <p class="step">Step 1 · Login Kit</p>
   <h2>Connect a TikTok account</h2>
   <p>Choose which of your channels to connect, then sign in with TikTok and approve the requested permissions.</p>
   <div class="row" id="acctPick" role="group" aria-label="Channel">
-    <button class="secondary" data-acct="youonshuffle" aria-pressed="true">You on Shuffle</button>
-    <button class="secondary" data-acct="nosoftmoney" aria-pressed="false">No Soft Money</button>
+    <button class="secondary" data-acct="youonshuffle" aria-pressed="true">Folded Facts</button>
+    <button class="secondary" data-acct="nosoftmoney" aria-pressed="false">Stick or Run</button>
+    <button class="secondary" data-acct="toldtall" aria-pressed="false">Told Tall</button>
   </div>
   <div class="scopes" aria-label="Requested permissions">
     <code>user.info.basic</code><code>user.info.profile</code><code>user.info.stats</code><code>video.list</code><code>video.upload</code><code>video.publish</code>
@@ -65,8 +78,9 @@
   <p class="step">Step 2 · user.info.basic · user.info.profile · user.info.stats</p>
   <h2>Account overview</h2>
   <div class="row" id="viewPick" role="group" aria-label="Show channel">
-    <button class="secondary" data-view="youonshuffle" aria-pressed="true">You on Shuffle</button>
-    <button class="secondary" data-view="nosoftmoney" aria-pressed="false">No Soft Money</button>
+    <button class="secondary" data-view="youonshuffle" aria-pressed="true">Folded Facts</button>
+    <button class="secondary" data-view="nosoftmoney" aria-pressed="false">Stick or Run</button>
+    <button class="secondary" data-view="toldtall" aria-pressed="false">Told Tall</button>
   </div>
   <div id="profile" style="margin-top:16px"></div>
   <div class="tiles" id="tiles"></div>
@@ -106,14 +120,25 @@
   <div id="publishResult" hidden></div>
 </section>
 
-<nav><a href="index.html">Home</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></nav>
 </main>
+<footer class="site">
+  <div class="foot-brand"><img src="icon.png" alt="" width="32" height="32"><div><b>You on Shuffle Studio</b><br><span class="muted">Publishing and insights for three independent Shorts channels.</span></div></div>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="channels.html">Channels</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+  </nav>
+  <p class="muted small">© 2026 You on Shuffle Studio. Not affiliated with or endorsed by TikTok.</p>
+</footer>
 
 <script>
 const CLIENT_KEY = "sbawycl77lbj5b0ndq";
 const REDIRECT_URI = "https://jxstxn16.github.io/youonshuffle-studio/app.html";
 const SCOPES = "user.info.basic,user.info.profile,user.info.stats,video.list,video.upload,video.publish";
-const NAMES = { youonshuffle: "You on Shuffle", nosoftmoney: "No Soft Money" };
+const NAMES = { youonshuffle: "Folded Facts", nosoftmoney: "Stick or Run", toldtall: "Told Tall" };
 const store = {
   get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { sessionStorage.setItem(k, v); } catch {} }

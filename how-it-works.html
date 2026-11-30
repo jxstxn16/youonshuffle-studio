@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · You on Shuffle Studio</title>
+<meta name="description" content="Step by step: how You on Shuffle Studio connects the creator's own TikTok accounts, shows statistics and publishes approved videos.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="How it works · You on Shuffle Studio">
+<meta property="og:description" content="Step by step: how You on Shuffle Studio connects the creator's own TikTok accounts, shows statistics and publishes approved videos.">
+<meta property="og:image" content="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="index.html"><img src="icon.png" alt="" width="40" height="40"><span>You on Shuffle Studio</span></a>
+  <nav class="top" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="channels.html">Channels</a>
+    <a href="how-it-works.html" aria-current="page">How it works</a>
+    <a href="contact.html">Contact</a>
+    <a class="cta" href="app.html">Open Studio</a>
+  </nav>
+</header>
+<main>
+<h1>How it works</h1>
+<p class="lead">The Studio has four steps. Each one uses only the TikTok permissions it needs, and only for the creator's own accounts.</p>
+
+<ol class="steps">
+  <li><h2>Connect a channel</h2>
+    <p>On the <a href="app.html">Studio page</a> the creator chooses Folded Facts, Stick or Run or Told Tall and selects <b>Continue with TikTok</b>. TikTok's own login screen shows the requested permissions, and the creator approves them.</p>
+    <p class="perm">Login Kit · <code>user.info.basic</code></p></li>
+  <li><h2>Check the account</h2>
+    <p>The Studio shows the connected account's display name, avatar, bio, followers, likes and number of videos.</p>
+    <p class="perm"><code>user.info.profile</code> · <code>user.info.stats</code></p></li>
+  <li><h2>Review the videos</h2>
+    <p>A grid lists the account's own videos with views, likes, comments and shares, sortable by newest or most watched. These numbers feed our weekly report.</p>
+    <p class="perm"><code>video.list</code></p></li>
+  <li><h2>Approve and publish</h2>
+    <p>The creator picks a finished video, previews it, writes the caption, picks who can view it and ticks <b>I have reviewed this video and approve publishing it</b>. Only then is the video uploaded to TikTok on the selected channel.</p>
+    <p class="perm">Content Posting API · <code>video.upload</code> · <code>video.publish</code></p></li>
+</ol>
+
+<section>
+  <h2>What the Studio never does</h2>
+  <ul class="checks">
+    <li>It never reads, likes, comments on or follows other users' content.</li>
+    <li>It never posts without a person's approval.</li>
+    <li>It never shares TikTok data with advertisers or data brokers.</li>
+  </ul>
+</section>
+
+<section class="split">
+  <div><h2>Walkthrough video</h2><p>A sample video going through all four steps.</p></div>
+  <video src="demo/sample.mp4" controls playsinline preload="metadata" poster="icon.png"></video>
+</section>
+</main>
+<footer class="site">
+  <div class="foot-brand"><img src="icon.png" alt="" width="32" height="32"><div><b>You on Shuffle Studio</b><br><span class="muted">Publishing and insights for three independent Shorts channels.</span></div></div>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="channels.html">Channels</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+  </nav>
+  <p class="muted small">© 2026 You on Shuffle Studio. Not affiliated with or endorsed by TikTok.</p>
+</footer>
+</body>
+</html>
